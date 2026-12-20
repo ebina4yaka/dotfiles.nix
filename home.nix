@@ -52,7 +52,7 @@ in
     pi-coding-agent
     python3
     cursor-cli
-
+    go
     # LSP サーバー。nixvim は自前で抱えるが、helix と Doom Emacs は PATH から
     # 拾うのでここに置いて 2 つで共有する。
     gopls
