@@ -1,7 +1,7 @@
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
-import type { SplashStats } from "./splash.js";
-import { SplashHeader, animatedLogo, themePalette } from "./splash.js";
-import type { LogoDefinition } from "./splash.js";
+import type { SplashStats } from "./splash.ts";
+import { SplashHeader, animatedLogo, themePalette } from "./splash.ts";
+import type { LogoDefinition } from "./splash.ts";
 
 /**
  * PRTS logo sculpture (Arknights Rhodes Island terminal AI).

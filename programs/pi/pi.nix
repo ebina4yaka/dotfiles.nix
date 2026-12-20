@@ -22,6 +22,15 @@ let
     rev = "dfe0dd5798152b099a8fcb2cb67b198ab326885f";
     hash = "sha256-HlKiIO55lyps7St6/yps13UKRKcIIOkzyIhshVa10QQ=";
   };
+  # upstream は .js 拡張子で import しているが、実体は .ts のみ。
+  # pi 1.10 の loader は symlink 先の store で .js を解決できないため .ts に書き換える。
+  # 3 ファイルを同じ store ディレクトリに置く。home-manager に個別ファイルを
+  # source させると各実体が /nix/store/hm_*.ts に展開され、相対 import が壊れる。
+  piSplashPatched = pkgs.runCommand "pi-splash" { } ''
+    mkdir -p $out
+    cp ${./pi-splash/index.ts} ${piSplash}/anim.ts ${piSplash}/splash.ts $out/
+    substituteInPlace $out/splash.ts --replace-fail '"./anim.js"' '"./anim.ts"'
+  '';
 in
 {
   home.file = {
@@ -83,9 +92,9 @@ in
     '';
 
     # PRTS splash extension (pi-splash vendored)
-    ".pi/agent/extensions/pi-splash/index.ts".source = ./pi-splash/index.ts;
-    ".pi/agent/extensions/pi-splash/splash.ts".source = "${piSplash}/splash.ts";
-    ".pi/agent/extensions/pi-splash/anim.ts".source = "${piSplash}/anim.ts";
+    ".pi/agent/extensions/pi-splash/index.ts".source = "${piSplashPatched}/index.ts";
+    ".pi/agent/extensions/pi-splash/splash.ts".source = "${piSplashPatched}/splash.ts";
+    ".pi/agent/extensions/pi-splash/anim.ts".source = "${piSplashPatched}/anim.ts";
 
     # subagent の agent 定義 (~/.pi/agent/agents/*.md は常に読み込まれる)
     ".pi/agent/agents/scout.md".source = "${subagent}/agents/scout.md";
