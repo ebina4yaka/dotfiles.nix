@@ -163,11 +163,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797231544,
-        "narHash": "sha256-4nMICjaC76y8qvRuImkpbFRkuVitPPlF3uApXcXxIYE=",
+        "lastModified": 1797586688,
+        "narHash": "sha256-+WGJDjBDSYhhqpksAPvRFaTMHDaSCOLd98VndUaHhgA=",
         "owner": "KevenGoncalves",
         "repo": "lig",
-        "rev": "fca2eb7444d6b2394d43fb29ed507bac47b7d37b",
+        "rev": "ddaeb2f606154691b9e396ca59856b790b94d2cf",
         "type": "github"
       },
       "original": {
